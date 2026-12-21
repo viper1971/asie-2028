@@ -1,7 +1,25 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="asie-build" content="{{ site.github.build_revision }}"><meta name="asie-build-time" content="{{ site.time | date_to_xmlschema }}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153d3b"><meta name="description" content="Cestovní itinerář Thajsko, Kambodža a Vietnam, březen 2028."><title>ASIE 2028 | Cesta za horizont</title>
+<html lang="cs"><head><meta charset="utf-8"><script>
+/* Obnovení stránky začíná nahoře, navigace v rámci stránky funguje dál. */
+(function(){
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+  const nav=performance.getEntriesByType?.('navigation')?.[0];
+  const reload=nav?nav.type==='reload':performance.navigation?.type===1;
+  if(reload&&location.hash){
+    try{const clean=new URL(location.href);clean.hash='';history.replaceState(history.state,'',clean.href)}catch(e){}
+  }
+  if(location.hash)return; // Přímý odkaz na sekci při běžném otevření zachovat.
+  let interacted=false;
+  const cancel=()=>{interacted=true};
+  ['wheel','touchstart','pointerdown','keydown'].forEach(event=>window.addEventListener(event,cancel,{once:true,passive:true}));
+  const top=()=>{if(!interacted&&!location.hash)window.scrollTo({top:0,left:0,behavior:'instant'})};
+  top();
+  document.addEventListener('DOMContentLoaded',top,{once:true});
+  window.addEventListener('pageshow',event=>{if(!event.persisted){top();requestAnimationFrame(top)}},{once:true});
+})();
+</script><meta name="asie-build" content="{{ site.github.build_revision }}"><meta name="asie-build-time" content="{{ site.time | date_to_xmlschema }}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153d3b"><meta name="description" content="Cestovní itinerář Thajsko, Kambodža a Vietnam, březen 2028."><title>ASIE 2028 | Cesta za horizont</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>:root{--ink:#172e2a;--muted:#60706a;--green:#123f38;--green2:#276956;--gold:#dfb978;--sand:#f5f3ed;--paper:#fffefa;--line:#dedfd6;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--shadow:0 12px 35px #18342d0b;--radius:20px}
@@ -154,7 +172,7 @@ const table=document.querySelector('.budgettable'),group=document.getElementById
       if(!response.ok)return;
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');const latest=version(doc);
       if(!latest||latest===current)return;
-      const target=new URL(location.href);target.searchParams.delete('_version_check');target.searchParams.set('v',latest.slice(0,12));target.searchParams.set('_fresh',String(Date.now()));
+      const target=new URL(location.href);target.hash='';target.searchParams.delete('_version_check');target.searchParams.set('v',latest.slice(0,12));target.searchParams.set('_fresh',String(Date.now()));
       const key='asie2028-refresh-'+latest;
       try{const prev=Number(sessionStorage.getItem(key)||0);if(Date.now()-prev<30000)return;sessionStorage.setItem(key,String(Date.now()));}catch(e){}
       reloading=true;location.replace(target.href);
