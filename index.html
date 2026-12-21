@@ -72,6 +72,16 @@ section,[id^=hotel-],#dopravni-prehled,#mapa,.day{scroll-margin-top:8px}.hotel-v
 @media(max-width:850px){.timeline{padding-left:17px;gap:11px}.timeline::before{left:5px}.timeline-chapter::before{left:-18px;width:11px;height:11px;top:23px}.timeline-chapter{grid-template-columns:minmax(0,175px) minmax(0,1fr)}.chapter-identity{padding:14px 11px;gap:7px}.chapter-pin,.chapter-flight{width:26px;height:26px;font-size:.76rem}.chapter-text h3{font-size:1.38rem}.chapter-days{padding:4px 10px}.timeline .day{grid-template-columns:72px minmax(0,1fr);gap:9px;padding:12px 6px}.timeline .daydate{gap:4px}.timeline .daydate b{font-size:1.12rem}.timeline .day.journey,.timeline .day.travelday{padding:11px 9px;margin:4px -3px}.timeline-kind{font-size:.64rem}.timeline .day p{font-size:.8rem}}
 @media(max-width:540px){.timeline{padding-left:12px;gap:12px}.timeline::before{left:3px}.timeline-chapter::before{left:-15px;width:9px;height:9px;top:24px;border:2px solid var(--sand)}.timeline-chapter{grid-template-columns:1fr;border-radius:13px}.chapter-visual{min-height:123px;border-radius:12px 12px 0 0;align-items:center}.chapter-visual::after{background:linear-gradient(90deg,#102b21e6,#102b21a8 50%,#102b2150)}.chapter-identity{padding:13px;gap:9px}.chapter-text h3{font-size:1.6rem}.chapter-text{gap:2px}.chapter-nights{font-size:.67rem;margin-top:2px}.chapter-hotel{margin-top:3px}.chapter-travel .chapter-visual{min-height:85px}.chapter-travel .chapter-text h3{font-size:1.35rem}.chapter-days{padding:4px 8px}.timeline .day{grid-template-columns:52px minmax(0,1fr);gap:8px;padding:10px 3px}.timeline .daydate{flex-direction:column;gap:1px}.timeline .daydate b{font-size:1.13rem}.timeline .daydate span{font-size:.7rem}.timeline-day-head{align-items:flex-start;gap:3px}.timeline .day h3{font-size:.89rem}.timeline-kind{font-size:.61rem;padding:2px 6px}.timeline .day p{font-size:.79rem}.timeline .day.journey,.timeline .day.travelday{padding:9px 7px;margin:4px -2px}.timeline .restaurant-block{grid-column:1/-1;margin:0 0 3px;padding:9px}.timeline .restaurant-header p{font-size:.72rem}}
 @media print{.timeline{padding:0}.timeline::before,.timeline-chapter::before{display:none}.timeline-chapter[hidden]{display:grid!important}.timeline-chapter{grid-template-columns:145px 1fr;break-inside:avoid;box-shadow:none}.chapter-visual img{display:none}.chapter-visual{background:#e9eee5;min-height:0}.chapter-visual::after{display:none}.chapter-text h3,.chapter-text small,.chapter-dates,.chapter-nights,.chapter-hotel{color:var(--green)}.timeline .day[hidden]{display:grid!important}.timeline .day{padding:7px;grid-template-columns:60px 1fr}.chapter-identity{padding:8px}}
+
+/* Filtr zůstává pod hlavním menu pouze uvnitř itineráře. */
+@media screen{
+  #itinerar>.filter{position:sticky;top:var(--itinerary-nav-height,76px);z-index:30;background:var(--sand);padding:9px 0;margin-bottom:14px;border-bottom:1px solid var(--line);align-items:center}
+  #itinerar .day{scroll-margin-top:calc(var(--itinerary-filter-height,0px) + 8px)}
+}
+@media screen and (max-width:540px){
+  #itinerar>.filter{gap:5px;padding:7px 0}
+  #itinerar>.filter button{padding:7px 10px;min-height:36px;font-size:.78rem}
+}
 </style></head>
 <body><nav id="siteNav" aria-label="Hlavní navigace"><a class="skip" href="#destinace">Přeskočit na obsah</a><button id="mobileMenu" class="mobile-menu" type="button" aria-label="Otevřít menu" aria-controls="mainNavLinks" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button><a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true">✦</span><span>ASIE <em>2028</em></span></a><div class="navlinks" id="mainNavLinks"><a href="#mapa">Trasa</a><a href="#itinerar">Itinerář</a><a href="#transfery">Doprava</a><a href="#ubytovani">Hotely</a><a href="#rozpocet">Rozpočet</a></div><button class="print" onclick="window.print()">Tisk / PDF</button></nav>
 <div class="versionbar" aria-label="Verze webu"><span class="versionlabel" id="versionLabel">Verze GitHubu:</span><time id="versionDate" aria-live="polite">Načítám datum a čas…</time><a id="versionLink" href="https://github.com/viper1971/asie-2028/commits/main/" target="_blank" rel="noopener noreferrer">Historie změn</a></div>
@@ -225,5 +235,18 @@ document.querySelectorAll('img').forEach(img=>{const hide=()=>{img.style.visibil
 
 window.addEventListener('beforeprint',()=>{printClosed=[...document.querySelectorAll('.expandable:not([open])')].filter(x=>!x.classList.contains('map-expansion')&&!x.classList.contains('restaurant-expansion'));printClosed.forEach(x=>x.open=true);});
 window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);printClosed=[];});
+})();
+</script>
+<script>
+(function(){
+  const section=document.getElementById('itinerar'),nav=document.getElementById('siteNav'),filter=section?.querySelector(':scope > .filter');
+  if(!section||!nav||!filter)return;
+  function size(){
+    section.style.setProperty('--itinerary-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');
+    section.style.setProperty('--itinerary-filter-height',Math.ceil(filter.getBoundingClientRect().height)+'px');
+  }
+  size();
+  if('ResizeObserver' in window){const ro=new ResizeObserver(size);ro.observe(nav);ro.observe(filter);}
+  window.addEventListener('resize',size,{passive:true});
 })();
 </script></body></html>
