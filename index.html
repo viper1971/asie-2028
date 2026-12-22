@@ -413,11 +413,17 @@ window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);p
   }
   function stop(reset){attempt++;video.pause();if(reset){try{video.currentTime=0;}catch(e){}finished=false;}}
   function unlockAudio(){
-    if(audioUnlocked)return;
-    audioUnlocked=true;video.muted=false;video.volume=1;
-    if(visible&&!finished){if(video.paused)play();else status.textContent='';}
+    audioUnlocked=true;
+    video.muted=false;video.defaultMuted=false;video.volume=1;
+    // Kliknutí nebo dotyk přímo odemkne zvuk i u videa, které už běží potichu.
+    if(visible&&!finished){
+      const result=video.play();
+      if(result&&typeof result.catch==='function')result.catch(()=>{});
+      status.textContent='';
+    }
   }
-  ['pointerdown','touchstart','keydown','wheel'].forEach(type=>document.addEventListener(type,unlockAudio,{capture:true,passive:true}));
+  // Scroll není oprávnění k přehrávání zvuku. Zvuk odemyká skutečný klik, dotyk nebo klávesa.
+  ['pointerdown','touchstart','keydown'].forEach(type=>document.addEventListener(type,unlockAudio,{capture:true,passive:true}));
   video.addEventListener('ended',function(){finished=true;status.textContent='';});
   video.addEventListener('error',function(){status.textContent='Video se nepodařilo načíst. Zkontroluj soubor Asie-2028-Cesta-za-horizont.mp4 v GitHubu.';});
   const observer=new IntersectionObserver(entries=>{
