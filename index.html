@@ -740,5 +740,20 @@ window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);p
   }
 }
 </style>
+
+<style id="asie-back-to-top-style">
+#asieBackToTop{position:fixed;right:50px;bottom:max(50px,calc(env(safe-area-inset-bottom) + 12px));z-index:1200;width:52px;height:52px;display:grid;place-items:center;border:1px solid #d6bd8b;border-radius:50%;background:#123f38;color:#fffefa;box-shadow:0 6px 20px #123f3840;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#asieBackToTop.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+#asieBackToTop:hover{background:#276956}
+#asieBackToTop:focus-visible{outline:3px solid #dfb978;outline-offset:3px}
+#asieBackToTop span{width:13px;height:13px;border-top:2.5px solid currentColor;border-left:2.5px solid currentColor;transform:translateY(3px) rotate(45deg)}
+@media(max-width:540px){#asieBackToTop{bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){#asieBackToTop{transition:none}}
+@media print{#asieBackToTop{display:none!important}}
+</style>
+<button id="asieBackToTop" type="button" aria-label="Zpět na začátek stránky" title="Zpět na začátek stránky"><span aria-hidden="true"></span></button>
+<script id="asie-back-to-top-script">
+(function(){const button=document.getElementById('asieBackToTop');const update=()=>button.classList.toggle('is-visible',window.scrollY>250);window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);button.addEventListener('click',()=>{window.scrollTo({top:0,left:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});update();})();
+</script>
 </body></html>
 <style>/* Video z Google Drive jako živé pozadí hlavního HERO banneru */@media(max-width:540px){.hero-video-bg iframe{min-width:177.78vh;min-height:56.25vw}}@media print{.hero-video-bg{display:none}.hero{background:#e1eee6}}</style>
