@@ -428,5 +428,121 @@ window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);p
   },{threshold:[0,0.45,0.6],rootMargin:'0px 0px -5% 0px'});
   observer.observe(box);
 })();</script>
+
+<style id="hero-clean-light-overrides">
+/* HERO: čisté světlé plochy bez tmavých filtrů, gradientů a stínů. */
+.hero{
+  background:#f5f3ed!important;
+  isolation:isolate;
+  box-shadow:none!important;
+}
+.hero-video-bg{
+  background:transparent!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.hero-video-bg iframe{
+  background:transparent!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.hero::before,.hero::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.hero-inner{
+  background:#f5f3ed!important;
+  color:#173d35!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+.hero h1,.hero h1 i{
+  color:#173d35!important;
+  text-shadow:none!important;
+}
+.hero h1 i{color:#a57535!important}
+.hero-date,.hero-route,.hero-inner p{
+  color:#314d43!important;
+  text-shadow:none!important;
+}
+.hero-route span{color:#a57535!important}
+.hero-map-panel{
+  background:#fffefa!important;
+  color:#173d35!important;
+  border:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.map-heading{
+  background:transparent!important;
+  color:#173d35!important;
+  border:0!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.map-heading h2{color:#173d35!important;text-shadow:none!important}
+.map-heading p{color:#60706a!important;text-shadow:none!important}
+.map-mode{
+  background:#edf0e7!important;
+  border:1px solid #d5dfd1!important;
+  box-shadow:none!important;
+}
+.hero-map-body{
+  background:#e8eee8!important;
+  border:1px solid #dbe1d8!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.hero-map-body .leaflet-tile-pane{opacity:1!important;filter:none!important}
+.hero-map-body .leaflet-overlay-pane,
+.hero-map-body .leaflet-marker-pane,
+.hero-map-body .leaflet-popup-pane,
+.hero-map-body .leaflet-control-container{opacity:1!important;filter:none!important}
+.hero-map-body .map-pin,
+.hero-map-body .map-place{
+  box-shadow:none!important;
+  filter:none!important;
+}
+.hero-map-body .map-place{background:#fffefa!important}
+.hero-map-fallback{
+  background:#fffefa!important;
+  color:#173d35!important;
+  box-shadow:none!important;
+}
+.hero-map-fallback a{background:#f2f4ee!important;box-shadow:none!important}
+.map-legend{
+  color:#51655b!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.map-legend .map-line{border-color:#24694f!important}
+.map-legend .map-line.flight{border-color:#a66e31!important}
+.map-legend .map-line.combo{border-color:#327caa!important}
+.map-caption{
+  color:#60706a!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.hero-photo-credit{display:none!important}
+@media(max-width:850px){
+  .hero-inner{background:#f5f3ed!important}
+}
+@media(max-width:540px){
+  .hero{background:#f5f3ed!important}
+  .hero-inner{background:#f5f3ed!important}
+  .hero-map-panel{border:0!important}
+}
+@media print{
+  .hero,.hero-inner,.hero-map-panel{background:#fffefa!important;color:#173d35!important;box-shadow:none!important}
+}
+</style>
 </body></html>
 <style>/* Video z Google Drive jako živé pozadí hlavního HERO banneru */@media(max-width:540px){.hero-video-bg iframe{min-width:177.78vh;min-height:56.25vw}}@media print{.hero-video-bg{display:none}.hero{background:#e1eee6}}</style>
