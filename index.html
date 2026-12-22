@@ -90,9 +90,9 @@ section,[id^=hotel-],#dopravni-prehled,#mapa,.day{scroll-margin-top:8px}.hotel-v
 .journey-film{width:min(calc(100% - 52px),calc((100svh - 125px)*1.77778));max-width:1390px;margin:12px auto 0}
 .journey-film-frame{position:relative;overflow:hidden;border-radius:22px;background:#102e29;box-shadow:0 18px 48px #183c2b18;aspect-ratio:16/9;width:100%;max-height:calc(100svh - 125px)}
 /* Přehrávání řídí pouze scroll stránky, nikoli uživatel uvnitř přehrávače */
-/* Ovládací lišta Google Drive je mimo viditelný výřez. Celý iframe navíc nepřijímá kliknutí. */
-.journey-film-frame{overflow:hidden}
-.journey-film iframe{display:block;width:100%;height:100%;margin:0;border:0;background:#081c19;pointer-events:none;user-select:none;-webkit-user-select:none}
+/* Vlastní přehrávač bez ovládacích prvků. Video má nativní poměr 16:9. */
+.journey-film-frame{overflow:hidden;aspect-ratio:16/9}
+.journey-film video{display:block;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}
 .journey-film-status{margin:0;padding:9px 3px 0;color:#60706a;font-size:.78rem;line-height:1.45}
 .journey-film-status:empty{display:none}
 .journey-film-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 3px 0;color:#60706a;font-size:.78rem}
@@ -238,8 +238,10 @@ section,[id^=hotel-],#dopravni-prehled,#mapa,.day{scroll-margin-top:8px}.hotel-v
 <header id="top" class="hero"><div class="hero-inner"><div class="hero-date">8.–25. března 2028 <span>·</span> 18 dní</div><h1>Cesta za<br><i>horizont.</i></h1><p>Thajsko, Kambodža a Vietnam. Od Bangkoku přes Angkor a deltu Mekongu až na Phu Quoc. Při zpátečním přestupu se na pár hodin podíváme také do Singapuru.</p><div class="hero-route">Praha <span>→</span> Bangkok <span>→</span> Phu Quoc <span>→</span> Singapur <span>→</span> Praha</div><div class="hero-calendar" role="group" aria-label="Březen 2028. Dovolená od středy 8. března do soboty 25. března včetně, celkem 18 kalendářních dní."><div class="cal-heading"><strong>Březen 2028</strong><span>8.–25. 3.</span></div><div class="cal-grid" aria-hidden="true"><span class="cal-weekday">Po</span><span class="cal-weekday">Út</span><span class="cal-weekday">St</span><span class="cal-weekday">Čt</span><span class="cal-weekday">Pá</span><span class="cal-weekday cal-weekend">So</span><span class="cal-weekday cal-weekend">Ne</span><span class="cal-empty"></span><span class="cal-empty"></span><span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day cal-weekend">4</span><span class="cal-day cal-weekend">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day cal-holiday cal-endpoint cal-flight" title="8. 3. Odlet z Prahy 19:20"><b>8</b><small>19:20</small></span><span class="cal-day cal-holiday cal-flight" title="9. 3. Přílet do Bangkoku 15:05"><b>9</b><small>15:05</small></span><span class="cal-day cal-holiday">10</span><span class="cal-day cal-holiday cal-weekend">11</span><span class="cal-day cal-holiday cal-weekend">12</span><span class="cal-day cal-holiday">13</span><span class="cal-day cal-holiday">14</span><span class="cal-day cal-holiday">15</span><span class="cal-day cal-holiday">16</span><span class="cal-day cal-holiday">17</span><span class="cal-day cal-holiday cal-weekend">18</span><span class="cal-day cal-holiday cal-weekend">19</span><span class="cal-day cal-holiday">20</span><span class="cal-day cal-holiday">21</span><span class="cal-day cal-holiday">22</span><span class="cal-day cal-holiday">23</span><span class="cal-day cal-holiday cal-flight" title="24. 3. Odlet z Phu Quocu 10:25 · přílet do Singapuru 13:20 · odlet ze Singapuru 23:15"><b>24</b><small>10:25</small></span><span class="cal-day cal-holiday cal-endpoint cal-weekend cal-flight" title="25. 3. Přílet do Prahy 08:35"><b>25</b><small>08:35</small></span><span class="cal-day cal-weekend">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day">29</span><span class="cal-day">30</span><span class="cal-day">31</span><span class="cal-empty"></span><span class="cal-empty"></span></div><div class="cal-legend"><span><i class="cal-swatch"></i>Dovolená</span><span><i class="cal-swatch cal-travel"></i>Odlet / návrat</span></div><div class="cal-time-note">Místní časy · orientační pro rok 2028</div></div><div class="hero-photo-credit">Phu Quoc · Kem Beach, Vietnam</div></div><div class="hero-map-panel" id="mapa"><div class="map-heading"><div class="map-title-group"><h2>Naše trasa</h2><p>5 pobytů · Singapur na pár hodin</p></div><div class="map-mode" role="group" aria-label="Rozsah mapy"><button type="button" class="active" data-map-mode="asia" aria-pressed="true">Asie</button><button type="button" data-map-mode="all" aria-pressed="false">Celá cesta</button></div></div><div class="hero-map-body"><div class="hero-map-fallback"><p>Mapa se načítá. Zastávky lze otevřít také přímo v Google Maps.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=13.7563%2C100.5018" target="_blank" rel="noopener noreferrer"><b>1.</b> Bangkok <span>9.–12. 3.</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=13.3633%2C103.8564" target="_blank" rel="noopener noreferrer"><b>2.</b> Siem Reap <span>12.–15. 3.</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=11.5564%2C104.9282" target="_blank" rel="noopener noreferrer"><b>3.</b> Phnom Penh <span>15.–17. 3.</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=10.0452%2C105.7469" target="_blank" rel="noopener noreferrer"><b>4.</b> Can Tho <span>17.–19. 3.</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=10.227%2C103.967" target="_blank" rel="noopener noreferrer"><b>5.</b> Phu Quoc <span>19.–24. 3.</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=1.3644%2C103.9915" target="_blank" rel="noopener noreferrer"><b>6.</b> Singapur <span>24. 3.</span></a></div><div id="map" class="map" aria-label="Interaktivní mapa trasy dovolené"></div></div><div class="map-legend"><span><i class="map-line flight"></i>Letadlo</span><span><i class="map-line road"></i>Autobus / minivan</span><span><i class="map-line combo"></i>Bus + trajekt</span></div><div class="map-caption">Vyber bod pro termín, detail itineráře a Google Maps. Čáry znázorňují spojení míst, nikoli přesný průběh trasy.</div></div></header>
 <section class="journey-film" id="video-cesty" aria-label="Video naší cesty Asií">
   <div class="journey-film-frame">
-    <iframe id="asiaJourneyFrame" title="Cesta za horizont, video cesty Asií" src="about:blank" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <p class="journey-film-status" id="asiaJourneyStatus" role="status" aria-live="polite">Video se spustí při zobrazení. Pokud prohlížeč zablokuje automatické přehrání se zvukem, stiskni Play přímo v ovládání videa.</p>
+    <video id="asiaJourneyVideo" playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="Cesta za horizont, video cesty Asií">
+      <source src="Asie-2028-Cesta-za-horizont.mp4" type="video/mp4">
+    </video>
+    <p class="journey-film-status" id="asiaJourneyStatus" role="status" aria-live="polite"></p>
   </div>
   <div class="journey-film-caption"><strong>Cesta za horizont</strong><span>Naše trasa Asií · březen 2028</span></div>
 </section>
@@ -392,34 +394,41 @@ window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);p
 </script><script id="hero-one-screen-size">(()=>{const hero=document.querySelector('.hero'),nav=document.getElementById('siteNav'),version=document.querySelector('.versionbar');if(!hero)return;function fitHero(){const top=Math.max(0,Math.round(hero.getBoundingClientRect().top+window.scrollY));hero.style.setProperty('--hero-offset',top+'px')}fitHero();window.addEventListener('resize',fitHero,{passive:true});if(window.ResizeObserver){const ro=new ResizeObserver(fitHero);if(nav)ro.observe(nav);if(version)ro.observe(version)}if(document.fonts?.ready)document.fonts.ready.then(fitHero)})();</script>
 <script>
 (function(){
-  const frame=document.getElementById('asiaJourneyFrame');
+  const video=document.getElementById('asiaJourneyVideo');
   const box=document.querySelector('.journey-film-frame');
   const status=document.getElementById('asiaJourneyStatus');
-  if(!frame||!box||!status||!('IntersectionObserver' in window))return;
-  const drivePreview='https://drive.google.com/file/d/1yHwFNJ9cM_-BhooJKmtN1FiZ3pCZxPFW/preview?autoplay=1&controls=0&disablekb=1';
-  let visible=false,started=false;
-  function play(){
-    if(!visible)return;
-    frame.src=drivePreview;
-    started=true;
-    status.textContent='';
+  if(!video||!box||!status||!('IntersectionObserver' in window))return;
+  let visible=false,finished=false,audioUnlocked=false,attempt=0;
+  video.controls=false;video.removeAttribute('controls');video.muted=false;video.defaultMuted=false;video.volume=1;
+  async function play(){
+    if(!visible||finished)return;
+    const token=++attempt;video.muted=!audioUnlocked;
+    try{await video.play();if(token===attempt)status.textContent='';}
+    catch(error){
+      if(token!==attempt)return;
+      video.muted=true;
+      try{await video.play();status.textContent='';}
+      catch(e){status.textContent='Přehrání videa vyžaduje interakci se stránkou.';}
+    }
   }
-  function stop(){
-    frame.src='about:blank';
-    started=false;
-    status.textContent='';
+  function stop(reset){attempt++;video.pause();if(reset){try{video.currentTime=0;}catch(e){}finished=false;}}
+  function unlockAudio(){
+    if(audioUnlocked)return;
+    audioUnlocked=true;video.muted=false;video.volume=1;
+    if(visible&&!finished){if(video.paused)play();else status.textContent='';}
   }
+  ['pointerdown','touchstart','keydown'].forEach(type=>document.addEventListener(type,unlockAudio,{capture:true,passive:true}));
+  video.addEventListener('ended',function(){finished=true;status.textContent='';});
+  video.addEventListener('error',function(){status.textContent='Video se nepodařilo načíst. Zkontroluj soubor Asie-2028-Cesta-za-horizont.mp4 v GitHubu.';});
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
       if(entry.target!==box)continue;
       if(entry.isIntersecting&&entry.intersectionRatio>=0.45){
-        if(!visible){visible=true;play();}
-      }else if(visible){visible=false;stop();}
+        if(!visible){visible=true;finished=false;try{video.currentTime=0;}catch(e){}play();}
+      }else if(visible){visible=false;stop(true);status.textContent='';}
     }
   },{threshold:[0,0.45,0.6],rootMargin:'0px 0px -5% 0px'});
   observer.observe(box);
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden&&visible){visible=false;stop();}
-  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&visible){visible=false;stop(true);}});
 })();</script>
 </body></html>
