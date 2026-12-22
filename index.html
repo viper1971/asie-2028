@@ -398,43 +398,45 @@ window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);p
   const box=document.querySelector('.journey-film-frame');
   const status=document.getElementById('asiaJourneyStatus');
   if(!video||!box||!status||!('IntersectionObserver' in window))return;
-  let visible=false,finished=false,audioUnlocked=false,attempt=0;
-  video.controls=false;video.removeAttribute('controls');video.muted=false;video.defaultMuted=false;video.volume=1;
-  async function play(){
-    if(!visible||finished)return;
-    const token=++attempt;video.muted=!audioUnlocked;
-    try{await video.play();if(token===attempt)status.textContent='';}
-    catch(error){
-      if(token!==attempt)return;
-      video.muted=true;
-      try{await video.play();status.textContent='';}
-      catch(e){status.textContent='Přehrání videa vyžaduje interakci se stránkou.';}
+  let visible=false,attempt=0;
+  video.controls=false;
+  video.removeAttribute('controls');
+  video.autoplay=true;
+  video.muted=false;
+  video.defaultMuted=false;
+  video.volume=1;
+  status.textContent='';
+  async function startFromBeginning(){
+    const token=++attempt;
+    video.muted=false;
+    video.defaultMuted=false;
+    video.volume=1;
+    try{video.currentTime=0;}catch(e){}
+    try{
+      await video.play();
+      if(token===attempt)status.textContent='';
+    }catch(error){
+      // Nikdy nepřepínat do tichého režimu. Respektovat nastavení autoplay prohlížeče.
+      if(token===attempt)status.textContent='';
     }
   }
-  function stop(reset){attempt++;video.pause();if(reset){try{video.currentTime=0;}catch(e){}finished=false;}}
-  function unlockAudio(){
-    audioUnlocked=true;
-    video.muted=false;video.defaultMuted=false;video.volume=1;
-    // Kliknutí nebo dotyk přímo odemkne zvuk i u videa, které už běží potichu.
-    if(visible&&!finished){
-      const result=video.play();
-      if(result&&typeof result.catch==='function')result.catch(()=>{});
-      status.textContent='';
-    }
-  }
-  // Scroll není oprávnění k přehrávání zvuku. Zvuk odemyká skutečný klik, dotyk nebo klávesa.
-  ['pointerdown','touchstart','keydown'].forEach(type=>document.addEventListener(type,unlockAudio,{capture:true,passive:true}));
-  video.addEventListener('ended',function(){finished=true;status.textContent='';});
-  video.addEventListener('error',function(){status.textContent='Video se nepodařilo načíst. Zkontroluj soubor Asie-2028-Cesta-za-horizont.mp4 v GitHubu.';});
+  video.addEventListener('error',function(){
+    status.textContent='Video se nepodařilo načíst.';
+  });
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
       if(entry.target!==box)continue;
       if(entry.isIntersecting&&entry.intersectionRatio>=0.45){
-        if(!visible){visible=true;finished=false;try{video.currentTime=0;}catch(e){}play();}
-      }else if(visible){visible=false;stop(true);status.textContent='';}
+        if(!visible){
+          visible=true;
+          startFromBeginning();
+        }
+      }else if(visible){
+        // Při odscrollování video pokračuje dál mimo obrazovku.
+        visible=false;
+      }
     }
   },{threshold:[0,0.45,0.6],rootMargin:'0px 0px -5% 0px'});
   observer.observe(box);
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&visible){visible=false;stop(true);}});
 })();</script>
 </body></html>
