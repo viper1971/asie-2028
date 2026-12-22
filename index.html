@@ -237,22 +237,25 @@ section,[id^=hotel-],#dopravni-prehled,#mapa,.day{scroll-margin-top:8px}.hotel-v
 <div class="versionbar" aria-label="Verze webu"><span class="versionlabel" id="versionLabel">Verze GitHubu:</span><time id="versionDate" aria-live="polite">Načítám datum a čas…</time><a id="versionLink" href="https://github.com/viper1971/asie-2028/commits/main/" target="_blank" rel="noopener noreferrer">Historie změn</a></div>
 <section class="intro-video-section" id="asiaIntroSection" aria-label="Úvodní film Cesta za horizont">
   <div class="intro-video-frame">
-    <iframe id="asiaIntroPlayer" src="https://player.mux.com/YBYOgkFhrQ01rz3uSpFCjvmnkJ75kYrTBKIUJmjVPEbI?autoplay=true&muted=true&controls=false&playsinline=true&preload=auto" title="Cesta za horizont, kompletní film z cesty Asií" allow="autoplay; encrypted-media" loading="eager"></iframe>
+    <iframe id="asiaIntroPlayer" src="https://player.mux.com/YBYOgkFhrQ01rz3uSpFCjvmnkJ75kYrTBKIUJmjVPEbI?autoplay=true&muted=true&controls=0&playsinline=true&preload=auto" title="Cesta za horizont, kompletní film z cesty Asií" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="eager"></iframe>
+    <button id="asiaIntroSound" class="asia-intro-sound" type="button" aria-pressed="false">Zapnout zvuk</button>
     <button id="asiaIntroSkip" class="asia-intro-skip" type="button" hidden>Přeskočit úvod <span aria-hidden="true">→</span></button>
   </div>
 </section>
 <style>
 .intro-video-frame{position:relative}
-.asia-intro-skip{
- position:absolute;right:clamp(16px,3vw,42px);bottom:clamp(16px,3vw,32px);z-index:5;
- border:1px solid rgba(255,255,255,.8);border-radius:999px;
- padding:13px 20px;background:rgba(20,54,46,.88);color:#fff;
+.asia-intro-skip,.asia-intro-sound{
+ position:absolute;z-index:5;border:1px solid rgba(255,255,255,.86);border-radius:999px;
+ padding:13px 20px;background:rgba(20,54,46,.92);color:#fff;
  font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;
  box-shadow:0 4px 20px rgba(0,0,0,.2)
 }
-.asia-intro-skip:hover{background:#1d5b4c}
+.asia-intro-skip{right:clamp(16px,3vw,42px);bottom:clamp(16px,3vw,32px)}
+.asia-intro-sound{left:clamp(16px,3vw,42px);bottom:clamp(16px,3vw,32px)}
+.asia-intro-skip:hover,.asia-intro-sound:hover{background:#1d5b4c}
 .asia-intro-skip[hidden]{display:none}
-html.asia-intro-locked,html.asia-intro-locked body{overflow:hidden!important;height:100%!important}
+html.asia-intro-locked,html.asia-intro-locked body{overflow:hidden!important}
+body.asia-intro-body-locked{position:fixed!important;left:0;right:0;width:100%;overflow:hidden!important}
 </style>
 <script>
 (function(){
@@ -260,24 +263,45 @@ html.asia-intro-locked,html.asia-intro-locked body{overflow:hidden!important;hei
  const frame=document.getElementById('asiaIntroPlayer');
  const hero=document.getElementById('top');
  const skip=document.getElementById('asiaIntroSkip');
- if(!section||!frame||!hero||!skip)return;
+ const sound=document.getElementById('asiaIntroSound');
+ if(!section||!frame||!hero||!skip||!sound)return;
  const KEY='asie2028_intro_film_watched_v1';
  let completed=false;
  try{completed=localStorage.getItem(KEY)==='1'}catch(e){}
- let unlocked=false,finished=false;
- const lock=()=>{if(!unlocked)document.documentElement.classList.add('asia-intro-locked')};
- const unlock=()=>{unlocked=true;document.documentElement.classList.remove('asia-intro-locked')};
+ let unlocked=false,finished=false,player=null,playerReady=false,soundOn=false,savedY=0;
+ const lock=()=>{
+   if(unlocked)return;
+   savedY=window.scrollY||window.pageYOffset||0;
+   document.documentElement.classList.add('asia-intro-locked');
+   document.body.classList.add('asia-intro-body-locked');
+   document.body.style.top=(-savedY)+'px';
+ };
+ const unlock=()=>{
+   if(unlocked)return;
+   unlocked=true;
+   document.documentElement.classList.remove('asia-intro-locked');
+   document.body.classList.remove('asia-intro-body-locked');
+   document.body.style.top='';
+   window.scrollTo(0,savedY);
+ };
  function goToHero(){
    if(finished)return;
    finished=true;unlock();
    try{localStorage.setItem(KEY,'1')}catch(e){}
    hero.scrollIntoView({behavior:'smooth',block:'start'});
  }
- // Přeskočení se nabídne teprve po prvním úplném zhlédnutí, od další návštěvy.
  skip.hidden=!completed;
  lock();
  skip.addEventListener('click',goToHero);
- // Zabránit obejití úvodního filmu scrollováním, touch gesty i klávesami.
+ // Přehrávač nemá vlastní ovládací lištu ani časovou osu, proto nelze video přetáčet.
+ // Zvuk se zapíná samostatným tlačítkem přes oficiální Player.js API Mux.
+ sound.addEventListener('click',function(){
+   if(!playerReady||!player)return;
+   try{
+     if(soundOn){player.mute();soundOn=false;sound.textContent='Zapnout zvuk';sound.setAttribute('aria-pressed','false');}
+     else{player.unmute();soundOn=true;sound.textContent='Vypnout zvuk';sound.setAttribute('aria-pressed','true');}
+   }catch(e){sound.textContent='Zvuk nelze zapnout';}
+ });
  const stopScroll=e=>{if(!unlocked){e.preventDefault();}};
  window.addEventListener('wheel',stopScroll,{passive:false});
  window.addEventListener('touchmove',stopScroll,{passive:false});
@@ -285,11 +309,13 @@ html.asia-intro-locked,html.asia-intro-locked body{overflow:hidden!important;hei
    if(unlocked)return;
    if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Spacebar'].includes(e.key))e.preventDefault();
  },{passive:false});
- // Mux iframe oznamuje konec přes Player.js postMessage API.
  function attachPlayer(){
    if(!window.playerjs||!window.playerjs.Player)return false;
-   const player=new window.playerjs.Player(frame);
+   player=new window.playerjs.Player(frame);
    player.on('ready',function(){
+     playerReady=true;
+     player.setVolume(100);
+     player.mute();
      player.on('ended',goToHero);
    });
    return true;
