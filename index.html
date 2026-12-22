@@ -417,7 +417,7 @@ window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);p
     audioUnlocked=true;video.muted=false;video.volume=1;
     if(visible&&!finished){if(video.paused)play();else status.textContent='';}
   }
-  ['pointerdown','touchstart','keydown'].forEach(type=>document.addEventListener(type,unlockAudio,{capture:true,passive:true}));
+  ['pointerdown','touchstart','keydown','wheel'].forEach(type=>document.addEventListener(type,unlockAudio,{capture:true,passive:true}));
   video.addEventListener('ended',function(){finished=true;status.textContent='';});
   video.addEventListener('error',function(){status.textContent='Video se nepodařilo načíst. Zkontroluj soubor Asie-2028-Cesta-za-horizont.mp4 v GitHubu.';});
   const observer=new IntersectionObserver(entries=>{
