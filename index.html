@@ -394,13 +394,13 @@ window.addEventListener('afterprint',()=>{printClosed.forEach(x=>x.open=false);p
   const box=document.querySelector('.journey-film-frame');
   const status=document.getElementById('asiaJourneyStatus');
   if(!frame||!box||!status||!('IntersectionObserver' in window))return;
-  const drivePreview='https://drive.google.com/file/d/1yHwFNJ9cM_-BhooJKmtN1FiZ3pCZxPFW/preview?autoplay=1';
+  const drivePreview='https://drive.google.com/file/d/1yHwFNJ9cM_-BhooJKmtN1FiZ3pCZxPFW/preview?autoplay=1&controls=0&disablekb=1';
   let visible=false,started=false;
   function play(){
     if(!visible)return;
     frame.src=drivePreview;
     started=true;
-    status.textContent='Přehrávač Google Drive se načítá. Pokud se video samo nespustí, stiskni Play v jeho ovládání a zapni zvuk.';
+    status.textContent='';
   }
   function stop(){
     frame.src='about:blank';
